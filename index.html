@@ -43,8 +43,32 @@ body{background-attachment:scroll}
 .top{backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
 .tile{transition:transform .16s ease,border-color .16s ease,background .16s ease}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ROWDY transparent glass + animated wallpaper */
+html,body{background:transparent!important}
+body{background-color:transparent!important}
+#rowdyWallpaper{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,16,.10),rgba(5,7,16,.22))}
+.glass,.tile,.studio,.search input,.profile,.chip,.btn.secondary,.side,.modal,.player,
+.tracklist,.field,.nav,.top,.hero,.sidehint{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.05),0 8px 26px rgba(0,0,0,.16)!important;
+}
+.top{background:rgba(255,255,255,.055)!important;border-bottom:1px solid rgba(255,255,255,.17)!important}
+.side,.tracklist,.tile,.studio,.hero,.player,.modal{
+  background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.19)!important;
+}
+.search input,.field,.chip,.btn.secondary{background:rgba(255,255,255,.075)!important}
+.profile{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.35)!important}
+.nav.active{background:rgba(255,255,255,.16)!important}
+.modalback{background:rgba(0,0,0,.48)!important;backdrop-filter:none!important}
+.modal{background:rgba(19,21,34,.72)!important}
+.player{background:rgba(19,21,34,.48)!important}
+.studio{background:rgba(255,255,255,.065)!important}
+.tracklist{background:rgba(255,255,255,.045)!important}
+.tile:hover{background:rgba(255,255,255,.12)!important}
 </style></head>
-<body><div class="app"><header class="top"><div class="brand">ROWDY <span>MUSIC</span></div><div class="search"><i>⌕</i><input id="search" placeholder="Search your music or free tracks…"></div><button class="profile" id="profileBtn">R</button></header>
+<body><video id="rowdyWallpaper" autoplay muted loop playsinline preload="auto"><source src="/background.mp4" type="video/mp4"></video><div class="app"><header class="top"><div class="brand">ROWDY <span>MUSIC</span></div><div class="search"><i>⌕</i><input id="search" placeholder="Search your music or free tracks…"></div><button class="profile" id="profileBtn">R</button></header>
 <div class="layout"><aside class="side glass"><div><div class="navlabel">YOUR SPACE</div><button class="nav active" data-view="home"><b>⌂</b>Home</button><button class="nav" data-view="playlists"><b>▤</b>Playlists</button><div class="navlabel">TOOLS</div><button class="nav" id="aiBtn"><b>✧</b>ROWDY AI</button></div></aside>
 <main class="main"><div class="eyebrow">YOUR SOUND. YOUR WORLD.</div><h1 class="heading" id="pageTitle">Listen Now</h1><section class="studio glass"><div class="studioTop"><div><div class="eyebrow">ROWDY SOUND LAB</div><h2>Shape your sound.</h2><p>Fine-tune your sound from the equalizer in your profile.</p></div></div><div class="eqvisual"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
 <div id="content"><div class="sectionhead"><h3>Your playlists</h3><button class="chip" id="newPlaylist">＋ New playlist</button></div><div class="cards" id="playlistCards"><div class="empty">Your playlists will appear here.</div></div><div class="sectionhead"><h3>My songs</h3><span class="muted" id="count">0 songs</span></div><div class="tracklist glass" id="tracks"><div class="empty">Your library is empty. Open your profile to add songs.</div></div></div></main></div></div>
