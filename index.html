@@ -68,8 +68,33 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;back
 .studio{background:rgba(255,255,255,.065)!important}
 .tracklist{background:rgba(255,255,255,.045)!important}
 .tile:hover{background:rgba(255,255,255,.12)!important}
+
+/* ROMANO RED + Apple Music inspired interface */
+:root{--bg:#16090c;--glass:rgba(255,245,246,.065);--glass2:rgba(255,245,246,.11);--line:rgba(255,225,230,.14);--txt:#fff8f8;--muted:#c5aeb2;--pink:#e34b5d;--violet:#a52b3d}
+html,body{background:#16090c!important}
+body{background:radial-gradient(ellipse at 12% 0%,#8e2636 0,transparent 38%),radial-gradient(ellipse at 92% 35%,#54202b 0,transparent 38%),linear-gradient(145deg,#17090d 0%,#2a1017 52%,#12080b 100%)!important;background-attachment:fixed!important;color:#fff8f8}
+.top{background:rgba(30,9,14,.48)!important;border-bottom:1px solid rgba(255,225,230,.12)!important}
+.brand{background:none;color:#fff!important;-webkit-text-fill-color:#fff}
+.brand span{color:#ff6675!important;-webkit-text-fill-color:#ff6675}
+.heading{background:linear-gradient(100deg,#fff,#ffd8dc 58%,#ff8794);background-clip:text;-webkit-background-clip:text;color:transparent}
+.eyebrow{color:#ff9ca7}
+.glass,.tile,.studio,.search input,.profile,.chip,.btn.secondary,.side,.modal,.player,.tracklist,.field,.nav,.hero,.sidehint{backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important}
+.side,.tracklist,.tile,.studio,.hero,.player{background:rgba(255,235,238,.055)!important;border:1px solid rgba(255,225,230,.15)!important}
+.studio{background:linear-gradient(115deg,rgba(190,48,65,.24),rgba(255,255,255,.045))!important}
+.nav.active,.chip.active{background:rgba(227,75,93,.22)!important;border-color:rgba(255,130,145,.38)!important}
+.btn{background:linear-gradient(105deg,#d94355,#a92e43)!important;box-shadow:0 8px 25px #a92e4338!important}
+.search input:focus{border-color:#f06a7b!important;box-shadow:0 0 0 3px #e34b5d22!important}
+.profile{background:linear-gradient(145deg,#e34b5d,#812637)!important}
+.player{background:rgba(37,12,19,.78)!important;border-color:rgba(255,220,225,.22)!important}
+.controls .play{background:#fff5f5!important;color:#4a1720!important}
+.volume,.progress input{accent-color:#ef6574}
+.track button[data-remove]{color:#ff8995}
+.modal{background:rgba(39,13,20,.94)!important}
+.tile:hover{background:rgba(255,235,238,.11)!important}
+.hero{background:linear-gradient(115deg,rgba(173,43,61,.36),rgba(255,255,255,.045))!important}
+@media(max-width:600px){.top{background:rgba(30,9,14,.68)!important}}
 </style></head>
-<body><video id="rowdyWallpaper" autoplay muted loop playsinline preload="auto"><source src="/background.mp4" type="video/mp4"></video><div class="app"><header class="top"><div class="brand">ROWDY <span>MUSIC</span></div><div class="search"><i>⌕</i><input id="search" placeholder="Search your music or free tracks…"></div><button class="profile" id="profileBtn">R</button></header>
+<body><div class="app"><header class="top"><div class="brand">ROWDY <span>MUSIC</span></div><div class="search"><i>⌕</i><input id="search" placeholder="Search your music or free tracks…"></div><button class="profile" id="profileBtn">R</button></header>
 <div class="layout"><aside class="side glass"><div><div class="navlabel">YOUR SPACE</div><button class="nav active" data-view="home"><b>⌂</b>Home</button><button class="nav" data-view="playlists"><b>▤</b>Playlists</button><div class="navlabel">TOOLS</div><button class="nav" id="aiBtn"><b>✧</b>ROWDY AI</button></div></aside>
 <main class="main"><div class="eyebrow">YOUR SOUND. YOUR WORLD.</div><h1 class="heading" id="pageTitle">Listen Now</h1><section class="studio glass"><div class="studioTop"><div><div class="eyebrow">ROWDY SOUND LAB</div><h2>Shape your sound.</h2><p>Fine-tune your sound from the equalizer in your profile.</p></div></div><div class="eqvisual"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
 <div id="content"><div class="sectionhead"><h3>Your playlists</h3><button class="chip" id="newPlaylist">＋ New playlist</button></div><div class="cards" id="playlistCards"><div class="empty">Your playlists will appear here.</div></div><div class="sectionhead"><h3>My songs</h3><span class="muted" id="count">0 songs</span></div><div class="tracklist glass" id="tracks"><div class="empty">Your library is empty. Open your profile to add songs.</div></div></div></main></div></div>
