@@ -67,6 +67,18 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .studio{background:rgba(255,255,255,.065)!important}
 .tracklist{background:rgba(255,255,255,.045)!important}
 .tile:hover{background:rgba(255,255,255,.12)!important}
+
+/* ROWDY performance pass: keep the wallpaper on its own GPU compositing layer */
+#rowdyWallpaper{
+  display:block;transform:translate3d(0,0,0);backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;will-change:transform;
+  contain:strict;pointer-events:none;
+}
+html,body{min-height:100%;}
+.app,.top,.side,.main,.player{transform:translateZ(0);}
+/* Avoid expensive animated transitions while preserving the liquid-glass look. */
+.tile,.nav,.chip,.btn,.profile{transition:background-color .14s ease,border-color .14s ease,transform .14s ease;}
+@media(prefers-reduced-motion:reduce){#rowdyWallpaper{will-change:auto}}
 </style></head>
 <body><video id="rowdyWallpaper" autoplay muted loop playsinline preload="auto"><source src="/background.mp4" type="video/mp4"></video><div class="app"><header class="top"><div class="brand">ROWDY <span>MUSIC</span></div><div class="search"><i>⌕</i><input id="search" placeholder="Search your music or free tracks…"></div><button class="profile" id="profileBtn">R</button></header>
 <div class="layout"><aside class="side glass"><div><div class="navlabel">YOUR SPACE</div><button class="nav active" data-view="home"><b>⌂</b>Home</button><button class="nav" data-view="playlists"><b>▤</b>Playlists</button><div class="navlabel">TOOLS</div><button class="nav" id="aiBtn"><b>✧</b>ROWDY AI</button></div></aside>
@@ -103,4 +115,14 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
  document.addEventListener('click',e=>{const b=e.target.closest('[data-worldplay]');if(!b)return;const x=items.find(v=>v.key===b.dataset.worldplay);if(!x||!x.previewUrl)return;const a=document.getElementById('audio');a.src=x.previewUrl;a.play().catch(()=>{});document.getElementById('nowTitle').textContent=x.trackName||'Music preview';document.getElementById('nowArtist').textContent=x.artistName||'Unknown artist';});
  
 })();
-</script></body></html>
+</script>
+<script>
+// Keep background decoding active only while the page is visible.
+(()=>{const v=document.getElementById('rowdyWallpaper');if(!v)return;
+ v.muted=true;v.playsInline=true;v.preload='metadata';
+ const sync=()=>{if(document.visibilityState==='visible'){const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();};
+ document.addEventListener('visibilitychange',sync,{passive:true});
+ window.addEventListener('pageshow',sync,{passive:true});sync();
+})();
+</script>
+</body></html>
