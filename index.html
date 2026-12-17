@@ -226,3 +226,12 @@ button:focus-visible,input:focus-visible{outline:2px solid #ff9aa5;outline-offse
  document.addEventListener('click',e=>{const b=e.target.closest('[data-worldplay]');if(!b)return;const x=items.find(v=>v.key===b.dataset.worldplay);if(!x||!x.previewUrl)return;const a=document.getElementById('audio');a.src=x.previewUrl;a.play().catch(()=>{});document.getElementById('nowTitle').textContent=x.trackName||'Music preview';document.getElementById('nowArtist').textContent=x.artistName||'Unknown artist';});
 })();
 </script></body></html>
+<style>
+/* ROWDY logo emphasis — larger type, helmet as focal point */
+.brand{font-size:22px!important;gap:5px!important;letter-spacing:-.8px!important}
+.brandHelmet{width:40px!important;height:40px!important;filter:drop-shadow(0 0 7px rgba(255,185,195,.65)) drop-shadow(0 3px 5px rgba(0,0,0,.45))!important;transform:scale(1.08)}
+@media(max-width:600px){
+ .brand{font-size:18px!important;gap:3px!important}
+ .brandHelmet{width:34px!important;height:34px!important}
+}
+</style>
