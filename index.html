@@ -45,10 +45,11 @@ body{background-attachment:scroll}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ROWDY transparent glass + animated wallpaper */
+.app{position:relative;z-index:2}
 html,body{background:transparent!important}
 body{background-color:transparent!important}
-#rowdyWallpaper{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;pointer-events:none}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,16,.10),rgba(5,7,16,.22))}
+#rowdyWallpaper{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,16,.10),rgba(5,7,16,.22))}
 .glass,.tile,.studio,.search input,.profile,.chip,.btn.secondary,.side,.modal,.player,
 .tracklist,.field,.nav,.top,.hero,.sidehint{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
