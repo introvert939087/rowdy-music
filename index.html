@@ -360,4 +360,71 @@ body:before{background:linear-gradient(180deg,rgba(5,7,16,.08),rgba(5,7,16,.18))
  .brand{font-size:18px!important;gap:3px!important}
  .brandHelmet{width:34px!important;height:34px!important}
 }
-</style></body></html>
+</style>
+<script id="rowdy-media-session">
+(()=> {
+  const audio=document.getElementById('audio');
+  const title=document.getElementById('nowTitle');
+  const artist=document.getElementById('nowArtist');
+  if(!audio||!title||!artist||!('mediaSession' in navigator))return;
+  const media=navigator.mediaSession;
+  const currentText=el=>(el.textContent||'').trim();
+  function syncMetadata(){
+    if(!('MediaMetadata' in window))return;
+    const artwork=window.rowdyArtwork||'';
+    const metadata={
+      title:currentText(title)||'ROWDY MUSIC',
+      artist:currentText(artist)||'Unknown artist',
+      album:'ROWDY MUSIC'
+    };
+    if(artwork)metadata.artwork=[{src:artwork,sizes:'100x100'}];
+    try{media.metadata=new MediaMetadata(metadata)}catch(_){}
+  }
+  function syncPlayback(){
+    try{media.playbackState=audio.ended?'none':audio.paused?'paused':'playing'}catch(_){}
+  }
+  function setAction(name,handler){
+    try{media.setActionHandler(name,handler)}catch(_){}
+  }
+  setAction('play',()=>audio.play().catch(()=>{}));
+  setAction('pause',()=>audio.pause());
+  setAction('previoustrack',()=>document.getElementById('prevBtn')?.click());
+  setAction('nexttrack',()=>document.getElementById('nextBtn')?.click());
+  setAction('seekto',details=>{
+    if(Number.isFinite(audio.duration)&&audio.duration>0&&Number.isFinite(details.seekTime)){
+      audio.currentTime=Math.max(0,Math.min(audio.duration,details.seekTime));
+    }
+  });
+  setAction('seekbackward',details=>{
+    if(Number.isFinite(audio.duration)&&audio.duration>0){
+      audio.currentTime=Math.max(0,audio.currentTime-(details.seekOffset||10));
+    }
+  });
+  setAction('seekforward',details=>{
+    if(Number.isFinite(audio.duration)&&audio.duration>0){
+      audio.currentTime=Math.min(audio.duration,audio.currentTime+(details.seekOffset||10));
+    }
+  });
+  audio.addEventListener('play',syncPlayback);
+  audio.addEventListener('pause',syncPlayback);
+  audio.addEventListener('ended',syncPlayback);
+  audio.addEventListener('loadedmetadata',()=>{
+    syncMetadata();syncPlayback();
+    if(typeof media.setPositionState==='function'&&Number.isFinite(audio.duration)&&audio.duration>0){
+      try{media.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate,position:Math.min(audio.currentTime,audio.duration)})}catch(_){}
+    }
+  });
+  let lastPositionUpdate=0;
+  audio.addEventListener('timeupdate',()=>{
+    if(typeof media.setPositionState!=='function'||!Number.isFinite(audio.duration)||audio.duration<=0)return;
+    const now=Date.now();if(now-lastPositionUpdate<1000)return;lastPositionUpdate=now;
+    try{media.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate,position:Math.min(audio.currentTime,audio.duration)})}catch(_){}
+  });
+  const observer=new MutationObserver(syncMetadata);
+  observer.observe(title,{childList:true,subtree:true,characterData:true});
+  observer.observe(artist,{childList:true,subtree:true,characterData:true});
+  document.addEventListener('rowdy-artwork-change',syncMetadata);
+  syncMetadata();syncPlayback();
+})();
+</script>
+</body></html>
